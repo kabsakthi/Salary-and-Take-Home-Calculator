@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalaryWise – Indian Take-Home Pay Calculator</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a class="logo" href="#home">₹ SalaryWise</a>
+<nav><a href="#home">Home</a><a href="#calculator">Salary Calculator</a><a href="#compare">Compare Offers</a><a href="#tax">Tax Calculator</a><a href="#breakdown">Salary Breakdown</a><a href="#about">About</a></nav>
+<button id="theme" class="ghost" type="button">Dark mode</button></header>
+<main>
+<section id="home" class="hero"><div><h1>Know what actually reaches your bank.</h1><p>Turn an Indian CTC into monthly take-home pay, with tax for FY 2026-27.</p><a class="btn" href="#calculator">Calculate my salary</a></div>
+<div class="slip"><span>Average monthly take-home</span><strong id="heroNet"></strong><span id="heroSub"></span></div></section>
+
+<section id="calculator"><h2>Salary Calculator</h2><p>All amounts are yearly, in rupees.</p>
+<div class="card"><div class="grid" id="salaryFields"></div>
+<div class="actions"><button id="fill" type="button">Fill components from CTC</button><button id="reset" class="ghost" type="button">Reset</button><button id="save" class="ghost" type="button">Save on this device</button></div>
+<p id="msg" role="status"></p><ul id="saved"></ul></div></section>
+
+<section id="compare"><h2>Compare Offers</h2><p>Uses the tax regime and deductions chosen below. HRA is 50% of basic, employer and employee PF 12% of basic, professional tax as above; the rest is special allowance.</p>
+<div class="two" id="offers"></div><div class="card" id="compareOut"></div></section>
+
+<section id="tax"><h2>Tax Calculator</h2><p>FY 2026-27 (Tax Year 2026-27), resident individual below 60. These inputs apply to your salary above.</p>
+<div class="card"><label class="f">Tax regime<select id="regime"><option value="new">New regime (default)</option><option value="old">Old regime</option></select></label>
+<div class="grid" id="taxFields"></div>
+<label class="f">HRA city<select id="metro"><option value="0.4">Other city (40% of basic)</option><option value="0.5">Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad (50%)</option></select></label>
+<p>Deductions and HRA rent count only under the old regime.</p><div id="taxOut"></div></div></section>
+
+<section id="breakdown"><h2>Salary Breakdown</h2>
+<div class="stats" id="stats"></div>
+<div class="two"><div class="card"><h3>Where your CTC goes</h3><div id="pie"></div><ul id="legend"></ul></div>
+<div class="card"><h3>Earnings vs deductions</h3><div id="bars"></div></div></div>
+<div class="card scroll"><table id="table"></table></div>
+<div class="actions"><button id="print" type="button">Print breakdown</button><button id="csv" class="ghost" type="button">Export CSV</button></div></section>
+
+<section id="about"><h2>About</h2><div class="card">
+<h3>Assumptions</h3><ul>
+<li>New regime: nil to ₹4L, then 5%, 10%, 15%, 20%, 25% in ₹4L steps, 30% above ₹24L. Standard deduction ₹75,000. Rebate makes tax nil up to ₹12L taxable, with marginal relief just above.</li>
+<li>Old regime: nil to ₹2.5L, 5% to ₹5L, 20% to ₹10L, then 30%. Standard deduction ₹50,000. Rebate up to ₹12,500 if taxable income is ₹5L or less.</li>
+<li>4% cess and surcharge above ₹50L (with marginal relief) are included.</li>
+<li>Employee PF counts within the ₹1.5L 80C limit; professional tax is deductible in the old regime only.</li>
+<li>Bonus is assumed fully paid and spread over 12 months. Gratuity, NPS, perquisites, other income and tax on large employer PF contributions are ignored.</li></ul>
+<p>Estimates only, not tax advice. Check figures with your payslip, employer or a tax professional. Your data stays in your browser.</p></div></section>
+</main>
+<script src="js/tax.js"></script><script src="js/calculator.js"></script><script src="js/comparison.js"></script><script src="js/app.js"></script>
+</body></html>
